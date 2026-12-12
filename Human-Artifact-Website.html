@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive exploration of AI, everyday dependence, and human connection.">
+<title>Human vs. AI — Are We Losing the Human Connection?</title>
+<style>
+:root{--ink:#17212b;--muted:#65717d;--paper:#f7f5ef;--card:#fffefa;--blue:#416b83;--coral:#df806c;--mint:#cfe3d9;--line:#e6e2d9;--dark:#172a35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1080px,92%);margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:.9rem}.brand{font-weight:800;letter-spacing:.08em;text-transform:uppercase}.topbar a{text-decoration:none;color:var(--muted);margin-left:18px}
+.hero{padding:76px 0 62px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:.99;letter-spacing:-.065em;margin:16px 0 22px;max-width:760px}.hero h1 span{color:var(--coral)}.lead{font-size:1.15rem;color:var(--muted);max-width:610px}.hero-art{background:var(--mint);border-radius:48% 48% 20px 20px;padding:28px;min-height:310px;display:grid;place-items:center;position:relative;overflow:hidden}.orbit{width:220px;height:220px;border:1px solid #71988a;border-radius:50%;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #71988a;border-radius:50%;inset:25px}.orbit:after{inset:58px}.human{font-size:4rem;z-index:1}.spark{position:absolute;background:var(--card);border-radius:16px;padding:10px 14px;font-size:.8rem;box-shadow:0 8px 22px #3454;}.spark.one{top:28px;left:12px}.spark.two{right:10px;bottom:40px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--dark);color:white;padding:13px 20px;font-weight:750;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:var(--blue)}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.section{padding:62px 0;border-top:1px solid var(--line)}.section h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:8px 0 14px}.section-intro{color:var(--muted);max-width:650px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 14px;text-align:left;cursor:pointer;min-height:142px;transition:.2s}.step:hover,.step.active{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 10px 24px #17212b12}.step .num{font-size:.75rem;color:var(--coral);font-weight:900}.step strong{display:block;margin:8px 0 4px}.step small{color:var(--muted)}.detail{margin-top:14px;background:var(--dark);color:white;border-radius:18px;padding:22px;min-height:110px}.detail p{color:#d5e0e5;margin:6px 0 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}.panel h3{margin-top:0}.prompt{font-size:1.1rem;font-weight:750}.choices{display:grid;gap:10px;margin-top:18px}.choice{background:#f6f4ed;border:1px solid var(--line);border-radius:13px;padding:13px 15px;text-align:left;cursor:pointer;font:inherit}.choice:hover,.choice.selected{border-color:var(--blue);background:#eaf1f2}.feedback{margin-top:14px;padding:14px;border-radius:12px;background:#edf3ef;color:#294b3c;min-height:60px}.scenario{display:none}.scenario.active{display:block}.scenario-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.scenario-nav button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 13px;cursor:pointer}.scenario-nav button.active{background:var(--dark);color:white}.meter{height:10px;background:#e8e5dd;border-radius:20px;overflow:hidden;margin:14px 0}.meter span{display:block;height:100%;width:50%;background:var(--coral);transition:width .3s}.reflection{background:var(--mint);border-radius:24px;padding:clamp(24px,5vw,48px);margin-top:25px}.reflection textarea{width:100%;min-height:105px;border:1px solid #a9c5b8;border-radius:12px;padding:14px;font:inherit;resize:vertical;background:#fffefa}.footer{padding:35px 0 55px;color:var(--muted);font-size:.9rem}.tag{display:inline-block;background:#f4e3dc;color:#875344;border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:800}.small{font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0}.hero-art{min-height:250px}.steps{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.topbar nav{display:none}}@media(max-width:420px){.steps{grid-template-columns:1fr}.step{min-height:unset}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <div class="brand">Human / Machine</div>
+  <nav><a href="#journey">The journey</a><a href="#choices">Try it</a><a href="#reflect">Reflect</a></nav>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">A Human Artifact · Humans in the Age of Bots</div>
+    <h1>Are we using AI,<br>or is AI <span>using us?</span></h1>
+    <p class="lead">AI can help us learn, create, communicate, and save time. But when convenience becomes a habit, where is the line between using a tool and depending on it?</p>
+    <a class="btn" href="#journey">Explore the question ↓</a>
+  </div>
+  <div class="hero-art" aria-label="Abstract illustration of a human surrounded by connected circles">
+    <div class="spark one">Convenience ✦</div><div class="orbit"><div class="human">🧑‍💻</div></div><div class="spark two">Connection?</div>
+  </div>
+</section>
+
+<section class="wrap section" id="journey">
+  <div class="eyebrow">01 / How it happens</div>
+  <h2>From something new<br>to something normal.</h2>
+  <p class="section-intro">Dependence rarely appears all at once. Click through the stages and consider how a technology can gradually become part of everyday life.</p>
+  <div class="steps" role="group" aria-label="Stages of technology adoption">
+    <button class="step active" data-step="0"><span class="num">01</span><strong>New</strong><small>Curiosity</small></button>
+    <button class="step" data-step="1"><span class="num">02</span><strong>Useful</strong><small>It solves a problem</small></button>
+    <button class="step" data-step="2"><span class="num">03</span><strong>Convenient</strong><small>It saves time</small></button>
+    <button class="step" data-step="3"><span class="num">04</span><strong>Normalized</strong><small>It becomes routine</small></button>
+    <button class="step" data-step="4"><span class="num">05</span><strong>Dependence?</strong><small>Can we step away?</small></button>
+  </div>
+  <div class="detail" aria-live="polite"><strong id="stepTitle">01 — New: Curiosity comes first.</strong><p id="stepText">A new technology feels exciting. We experiment with it because we want to see what it can do, not because we need it yet.</p></div>
+</section>
+
+<section class="wrap section" id="choices">
+  <div class="eyebrow">02 / Everyday decisions</div>
+  <h2>What would you do?</h2>
+  <p class="section-intro">There is no perfect answer. Choose what you would honestly do in each situation and see what your choice might reveal.</p>
+  <div class="two">
+    <div class="panel">
+      <span class="tag">Scenario 1 of 3</span>
+      <div class="scenario-nav"><button class="active" data-scenario="0">1</button><button data-scenario="1">2</button><button data-scenario="2">3</button></div>
+      <div class="scenario active" data-content="0">
+        <p class="prompt">You have an assignment due. You understand the topic, but writing the first paragraph feels difficult.</p>
+        <div class="choices">
+          <button class="choice" data-feedback="Using AI to brainstorm can be a helpful starting point. The important part is making the ideas your own and understanding what you submit.">Ask AI to brainstorm, then write it in your own words.</button>
+          <button class="choice" data-feedback="Starting independently can build confidence and help you practice organizing your own thoughts. You can still use tools later for feedback.">Try writing it yourself before asking for help.</button>
+          <button class="choice" data-feedback="Having AI do all the thinking may save time now, but it can also remove the practice that helps you learn.">Ask AI to write the whole paragraph for you.</button>
+        </div>
+      </div>
+      <div class="scenario" data-content="1">
+        <p class="prompt">You are unsure how to respond to a friend's difficult message.</p>
+        <div class="choices">
+          <button class="choice" data-feedback="AI can help you find words, but your friend is connecting with you—not with a perfectly polished response. Let your own feelings lead.">Ask AI for wording, then personalize the message.</button>
+          <button class="choice" data-feedback="A genuine response does not need to be perfect. Listening and being honest can matter more than finding the ideal sentence.">Reply honestly in your own words.</button>
+          <button class="choice" data-feedback="A generated reply may sound smooth but miss the history and emotion between you. It is worth making sure the message truly represents you.">Copy an AI-generated response without changing it.</button>
+        </div>
+      </div>
+      <div class="scenario" data-content="2">
+        <p class="prompt">You need to make a decision, but you keep second-guessing yourself.</p>
+        <div class="choices">
+          <button class="choice" data-feedback="AI can organize options, but it cannot live with the outcome. Your values and judgment still matter.">Ask AI to list pros and cons, then decide yourself.</button>
+          <button class="choice" data-feedback="Taking time to think independently can help you recognize what matters most to you.">Pause and make the decision without AI.</button>
+          <button class="choice" data-feedback="Handing over every decision can make it harder to trust your own judgment over time. AI does not know your full life or values.">Let AI choose what you should do.</button>
+        </div>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite">Choose an answer to reveal a thought about your decision.</div>
+    </div>
+    <div class="panel">
+      <h3>Tool or replacement?</h3>
+      <p>AI can be a powerful assistant, but it does not have your lived experiences, relationships, responsibilities, or personal values.</p>
+      <div style="font-size:3rem;text-align:center;padding:12px">🧠 <span style="color:var(--coral)">+</span> ✨</div>
+      <p><strong>A useful question:</strong> Is this helping me do something, or am I giving up the chance to learn, decide, or connect for myself?</p>
+      <p class="small">Your choices are not scored or stored. This is a reflection activity, not a test.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="eyebrow">03 / The bigger question</div>
+  <h2>What could get lost<br>in the convenience?</h2>
+  <div class="two">
+    <div class="panel"><h3>🧩 Independent thinking</h3><p>If we always reach for an instant answer, we may practice researching, questioning, and solving problems less often.</p></div>
+    <div class="panel"><h3>💬 Human connection</h3><p>Technology can help us communicate, but a generated message cannot replace showing up, listening, and being present.</p></div>
+    <div class="panel"><h3>🪞 Personal voice</h3><p>When every idea is polished by a tool, it can become harder to recognize what sounds like us—and what we actually believe.</p></div>
+    <div class="panel"><h3>⚖️ Our own judgment</h3><p>AI can sound confident and still be wrong. We remain responsible for checking information and making decisions.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="reflect">
+  <div class="eyebrow">04 / Your turn</div>
+  <h2>Keep the human in it.</h2>
+  <p class="section-intro">The goal does not have to be avoiding AI. It can be using it intentionally, while protecting the parts of being human that matter to us.</p>
+  <div class="reflection">
+    <h3>One question to take with you:</h3>
+    <p class="prompt">What is one thing you want to keep doing for yourself, even when AI could do it faster?</p>
+    <textarea id="reflection" placeholder="I want to keep..."></textarea>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="saveThought">Save my thought on this page</button>
+      <button class="btn secondary" id="clearThought">Clear</button>
+    </div>
+    <p id="savedMessage" class="small" aria-live="polite">Your response stays in this page session; it is not sent anywhere.</p>
+  </div>
+  <div style="text-align:center;padding:45px 0 10px">
+    <p class="eyebrow">The takeaway</p>
+    <h2 style="max-width:720px;margin:10px auto 18px">Technology should make our lives bigger, not make our human experiences smaller.</h2>
+    <p class="section-intro" style="margin:0 auto">Use the tool. Question the answer. Keep your voice. Make time for people.</p>
+  </div>
+</section>
+</main>
+<footer class="wrap footer">
+  <div class="brand">Human / Machine</div>
+  <p>Created as a Human Artifact exploring people, AI, and everyday dependence.</p>
+  <p class="small">A reminder: AI is a tool. What we choose to do with it is still human.</p>
+</footer>
+<script>
+const stages=[
+["01 — New: Curiosity comes first.","A new technology feels exciting. We experiment with it because we want to see what it can do, not because we need it yet."],
+["02 — Useful: It solves a problem.","AI can explain a difficult concept, suggest ideas, or help us get started. We return because it provides real value."],
+["03 — Convenient: It saves time.","The easier something becomes, the more often we may use it. Convenience can turn an occasional tool into our first choice."],
+["04 — Normalized: It becomes routine.","Using AI can start to feel ordinary. We may stop noticing how often we turn to it for writing, planning, learning, or decisions."],
+["05 — Dependence?: Can we step away?","The question is not whether AI is good or bad. It is whether we can still think, create, connect, and make choices when the tool is not there."]
+];
+document.querySelectorAll(".step").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".step").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+ const s=stages[Number(btn.dataset.step)];document.getElementById("stepTitle").textContent=s[0];document.getElementById("stepText").textContent=s[1];
+}));
+const scenarioButtons=document.querySelectorAll("[data-scenario]");
+scenarioButtons.forEach(btn=>btn.addEventListener("click",()=>{
+ scenarioButtons.forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+ document.querySelectorAll(".scenario").forEach(x=>x.classList.remove("active"));
+ document.querySelector(`[data-content="${btn.dataset.scenario}"]`).classList.add("active");
+ document.getElementById("feedback").textContent="Choose an answer to reveal a thought about your decision.";
+ document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));
+}));
+document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+ const parent=btn.closest(".scenario");parent.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");
+ document.getElementById("feedback").textContent=btn.dataset.feedback;
+}));
+document.getElementById("saveThought").addEventListener("click",()=>{
+ const value=document.getElementById("reflection").value.trim();
+ document.getElementById("savedMessage").textContent=value?"Thought saved on this page: “"+value+"”":"Write a thought first, then save it here.";
+});
+document.getElementById("clearThought").addEventListener("click",()=>{
+ document.getElementById("reflection").value="";document.getElementById("savedMessage").textContent="Your response stays in this page session; it is not sent anywhere.";
+});
+</script>
+</body>
+</html>
